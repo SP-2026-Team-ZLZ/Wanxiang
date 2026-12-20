@@ -1,5 +1,7 @@
 # 第三题　基于前一日辐照观测的次日功率预测
 
+> 本节记录第一版单日模型。正式 solution.py 采用此版本。复现第一版请在 coursework/task3 运行 `python experiments/ablation.py`，查看 full 行。
+
 ## 1. 次日预报的历史修正
 
 学生包的原版岭回归对每个场站拟合一个固定的辐照度转换系数。当两个预测日的预报曲线相同时，原版给出的功率曲线也相同。为检验近期天气能否提供额外信息，本组允许该系数随次日预报和前一日实测之间的差距变化。
@@ -58,8 +60,7 @@ $$
 在 coursework/task3 目录放置学生包原始 train.csv，使用 Python 3.13.7、NumPy 2.4.4、pandas 3.0.2。模型不涉及随机初始化或抽样，无需设置种子。
 
 ~~~bash
-python run.py
-python validate.py
+python experiments/ablation.py
 ~~~
 
 fit 仅使用传入的训练集。predict 每次只读本站的历史、次日预报和拟合系数，按输入顺序一次性返回 96 个有限值。三个场站共用算法，样本之间不传递测试信息。
