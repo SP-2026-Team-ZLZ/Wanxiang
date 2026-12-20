@@ -1,0 +1,10 @@
+*.zip
+*.joblib
+*.pkl
+*.pt
+.env
+train.csv
+history.csv
+forecast.csv
+task3/data/
+task3/results/*predictions*.csv

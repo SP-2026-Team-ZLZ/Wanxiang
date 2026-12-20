@@ -1,0 +1,3 @@
+model,A,B,C,mean_nMAE_pct
+SeasonalNaive,1.9538,2.0780,3.3862,2.4727
+solution,1.8259,2.0220,1.6672,1.8383
