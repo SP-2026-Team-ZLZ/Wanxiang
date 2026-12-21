@@ -1,4 +1,4 @@
-"""Recheck and rebuild Xutao's analysis."""
+"""Run the error analyses and validation checks for Tasks 2 and 3."""
 import subprocess
 import sys
 from pathlib import Path
