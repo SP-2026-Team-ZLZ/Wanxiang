@@ -8,7 +8,7 @@
 |---|---|
 |典型高误差时段报告|[02-errors.md](report/02-errors.md)|
 |三站差异与失败案例报告|[03-errors.md](report/03-errors.md)|
-|11 页可编辑课堂汇报|[PPTX](presentation/output/次日光伏功率预测_7分钟汇报.pptx)|
+|11 页可编辑课堂汇报|[PPTX](presentation/次日光伏功率预测_7分钟汇报.pptx)|
 |逐页讲稿及答辩问答|[7 分钟汇报讲稿](presentation/7分钟汇报讲稿.md)|
 |典型时段分析程序|[error_analysis.py](task2/error_analysis.py)|
 |三站误差分析程序|[site_errors.py](task3/experiments/site_errors.py)|
@@ -24,13 +24,13 @@ PPT 覆盖小组整体研究，使用已有第一、二题结果和第三题综�
 
 学生包原件位于本机微信接收目录。本次只复制 `train.csv` 到 `coursework/task3/`，原始 ZIP 未作修改。该数据和已有消融逐点输出受到仓库忽略规则保护。
 
-在仓库根目录执行以下命令，可核验已有预测，复跑消融、两部分分析与自动检查，并重新计算 PPT 的图表数据。
+在仓库根目录执行以下命令，可核验已有预测，复跑消融、两部分分析与自动检查。
 
 ```powershell
 python coursework/run_xutao_analysis.py
 ```
 
-这一入口不重新训练第一、二题模型，也不重建 PPT。第一、二题完整模型复现涉及独立依赖，见已有 `task1/README.md`。PPT 重建方法见 [presentation/README.md](presentation/README.md)。
+这一入口不重新训练第一、二题模型，也不重建 PPT。第一、二题完整模型复现涉及独立依赖，见已有 `task1/README.md`。
 
 ## 分析规则与关键结论
 
@@ -45,4 +45,4 @@ python coursework/run_xutao_analysis.py
 
 已实际运行 `compare.py`、`ablation.py`、`site_errors.py`、`error_analysis.py`、`validate.py` 和 `generalization.py`。PPT 的跨时段图表也由脚本重新计算，共 864 个场站日。
 
-PPT 已通过文件结构、字体、备注、原生图表与嵌入数据一致性检查，并在 Microsoft PowerPoint 16.0 中实际打开和导出全部 11 页。另在测试副本中修改代表性图表数值、调整图表尺寸，并修改两张原生表格的单元格，保存重开后均保留。渲染产物与检查日志保留在 `presentation/.build/`，该目录不提交。真人计时和教师盲测仍由相应参与者完成。
+PPT 已通过文件结构、字体、备注、原生图表与嵌入数据一致性检查，并在 Microsoft PowerPoint 16.0 中实际打开和导出全部 11 页。另在测试副本中修改代表性图表数值、调整图表尺寸，并修改两张原生表格的单元格，保存重开后均保留。真人计时和教师盲测仍由相应参与者完成。
