@@ -20,7 +20,7 @@
 
 ```bash
 python -m pip install -r coursework/analysis-requirements.txt
-python coursework/run_xutao_analysis.py
+python coursework/run_analysis.py
 ```
 
 该入口执行两项误差分析与 12 项单元检查。第三题扩展实验的逐条命令见[综合研究第六节](report/chapters/03-task3.md)。
