@@ -1,4 +1,4 @@
-"""Recheck and rebuild Xutao's analysis and the numeric slide inputs."""
+"""Recheck and rebuild Xutao's analysis."""
 import subprocess
 import sys
 from pathlib import Path
@@ -13,7 +13,6 @@ def main():
         ["coursework/task3/experiments/ablation.py"],
         ["coursework/task3/experiments/site_errors.py"],
         ["-m", "unittest", "discover", "-s", "coursework/tests", "-v"],
-        ["coursework/presentation/prepare_deck_data.py"],
     ]
     for args in commands:
         print("Running", " ".join(args), flush=True)
