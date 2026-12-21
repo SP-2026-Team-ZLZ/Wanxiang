@@ -28,8 +28,8 @@ SeasonalNaive 沿用上一天曲线，AutoRidge 和 AutoLasso 分别采用 L2 �
 & $py ../../coursework/task2/compare.py
 ```
 
-[核验脚本](../task2/compare.py) 调用第一题检查，核对起报时间、步号、目标时间、原始真值及各模型汇总指标，并核对两次运行的共有模型测试预测。场景清单按起报时间及首个预测时间多对一关联。各模型均有 3,072 个测试点，无漏窗或重复键。
+[核验脚本](../../task2/compare.py) 调用第一题检查，核对起报时间、步号、目标时间、原始真值及各模型汇总指标，并核对两次运行的共有模型测试预测。场景清单按起报时间及首个预测时间多对一关联。各模型均有 3,072 个测试点，无漏窗或重复键。
 
-- [分组指标](../task2/results/scene_scores.csv) 含场景、方法、窗口数、点数、MAE 和 RMSE。
-- [逐点数据](../task2/results/scene_forecasts.csv) 共 12,288 行。后续误差分析可按 window_id 和 model 取一条曲线，用 ds 关联 station00 的 date_time。origin 为起报时间，forecast_start 为首个目标时间，y 与 y_pred 分别为实测与预测。
-- [选模记录](../task2/results/selection.json) 和[测试指标](../task2/results/test_comparison_scores.csv) 用于复核参数和全期表现。
+- [分组指标](../../task2/results/scene_scores.csv) 含场景、方法、窗口数、点数、MAE 和 RMSE。
+- 运行 compare.py 后生成的本地逐点表 `coursework/task2/results/scene_forecasts.csv` 共 12,288 行。后续误差分析可按 window_id 和 model 取一条曲线，用 ds 关联 station00 的 date_time。origin 为起报时间，forecast_start 为首个目标时间，y 与 y_pred 分别为实测与预测。
+- [选模记录](../../task2/results/selection.json) 和[测试指标](../../task2/results/test_comparison_scores.csv) 用于复核参数和全期表现。

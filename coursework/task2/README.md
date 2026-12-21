@@ -1,11 +1,20 @@
-# 第二题 · 场景对比
+# 第二题　四种预测方法的场景比较与误差分析
 
-沿用 [第一题](../task1/README.md) 的站点、时间划分和滚动步长。可试用官方支持的 AutoRandomForest 作为第三个模型，先检查本机运行成本。命令在 packages/energy-expert 下运行。
+先完成[第一题](../task1/README.md)或使用仓库已有的双模型结果。在同一 PowerShell 会话中继续，当前目录为 packages/energy-expert，沿用第一题的 Python 3.11 环境、线程配置和搜索种子 0。
 
-```bash
-uv run python examples/pvod_models_pipeline.py dataset/PVOD/station00.csv --models SeasonalNaive AutoRidge AutoRandomForest --h 96 --step 96 --context 672 --season-length 96 --num-samples 3 --top-k 3 --output ../../coursework/task2/results
+```powershell
+& $py ../../coursework/task2/scenarios.py
+& $py examples/pvod_models_pipeline.py dataset/PVOD/station00.csv --models SeasonalNaive AutoRidge AutoLasso AutoLinearRegression --h 96 --step 96 --context 672 --season-length 96 --num-samples 3 --top-k 4 --output ../../coursework/task2/results
+& $py ../../coursework/task2/compare.py
 ```
 
-T04 先生成按预测起点索引的场景清单，至少两类。若按实测天气划分，明确其仅用于事后分析。T05 按场站、起报时间、目标时间对齐三种方法，核对缺失、重复与各组样本量，统一计算 MAE 和 RMSE。汇总表使用 scene、model、n_windows、n_points、mae、rmse 列。功率和误差单位以原始数据说明为准。
+如只核验已有预测，在仓库根目录、[分析环境](../analysis-requirements.txt)中运行以下命令。误差分析脚本调用 compare.py，自动生成本地 results/scene_forecasts.csv，再计算逐窗误差。
 
-T06 从同一测试集挑选高误差窗口，叠加预报与实测气象曲线，解释模型差异和可能原因。
+```bash
+python coursework/task2/scenarios.py
+python coursework/task2/error_analysis.py
+```
+
+每个模型使用相同的 32 个完整测试窗。训练期相对辐照波动的中位数作为阈值，测试期低波动 12 窗、高波动 20 窗。实测标签只用于事后分析。按 AutoRidge 窗口 MAE 降序选出窗口 28 和 24。
+
+[场景划分](../report/chapters/02-scenarios.md) · [四模型指标](results/scene_scores.csv) · [典型窗口](results/error_cases.csv) · [误差分析](../report/chapters/02-errors.md)
