@@ -1,0 +1,49 @@
+{
+  "base_commit": "d43544406de297f680d5592a2843b1cb701d4d0f",
+  "implementation": [
+    {
+      "path": "coursework\\common\\analysis_utils.py",
+      "sha256": "8186c154bb5138992644e88c64cc42e3a07dfbab86462b1891c30e5172c2c176"
+    },
+    {
+      "path": "coursework\\task2\\error_analysis.py",
+      "sha256": "e63bdf8bd906a5b9bb0422451175177b95b19583d54d76aa50118724e0594a17"
+    },
+    {
+      "path": "coursework\\task2\\compare.py",
+      "sha256": "01a297b76adc931fe0d8b4640f38f735dea19b5f7ee5bec5ea341bdde4ef4ef8"
+    },
+    {
+      "path": "coursework\\task1\\check_workflow.py",
+      "sha256": "af8eacd4e60e4390eaddce8c611191f3a491969019f7d578f0d5c326474a4c26"
+    }
+  ],
+  "python": "3.13.9",
+  "numpy": "2.3.5",
+  "pandas": "2.3.3",
+  "matplotlib": "3.10.6",
+  "settings": {
+    "selection": "two largest AutoRidge window MAEs, tie by window_id",
+    "selected_windows": [
+      28,
+      24
+    ],
+    "purpose": "post-hoc explanation only",
+    "horizon": 96,
+    "power_unit": "original power scale"
+  },
+  "inputs": [
+    {
+      "path": "coursework\\task2\\results\\scene_forecasts.csv",
+      "sha256": "6665e60b5930b6891dda85288102afb67f299dd21f9a6a03f9e57dddb7b79bc0"
+    },
+    {
+      "path": "packages\\energy-expert\\dataset\\PVOD\\station00.csv",
+      "sha256": "d2bbc9f43c657d311df92b47b9d022679be9e47a8937dd7ab18d76e50cf47235"
+    },
+    {
+      "path": "coursework\\task2\\results\\selection.json",
+      "sha256": "6e0b53beb1ce7a811f3760ac86328feb818f92d93be363baa507d0cfb8623016"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+# Error-analysis and figure generation, verified on CPython 3.13.9
+numpy==2.3.5
+pandas==2.3.3
+matplotlib==3.10.6

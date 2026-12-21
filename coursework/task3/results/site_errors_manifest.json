@@ -1,0 +1,47 @@
+{
+  "base_commit": "d43544406de297f680d5592a2843b1cb701d4d0f",
+  "implementation": [
+    {
+      "path": "coursework\\common\\analysis_utils.py",
+      "sha256": "8186c154bb5138992644e88c64cc42e3a07dfbab86462b1891c30e5172c2c176"
+    },
+    {
+      "path": "coursework\\task3\\experiments\\site_errors.py",
+      "sha256": "45a65cb1b03094852ebc59db523f778e950de52058ea046abf0612ea0c05fab0"
+    },
+    {
+      "path": "coursework\\task3\\solution.py",
+      "sha256": "28617b1aafd98e3bffc4c440ec60484af12128d895cd18997585cd3dca813150"
+    },
+    {
+      "path": "coursework\\task3\\experiments\\ablation.py",
+      "sha256": "e91d282911f19238c0f50da49a92ae7d83ff7cd7ac58912036624719e56e856d"
+    }
+  ],
+  "python": "3.13.9",
+  "numpy": "2.3.5",
+  "pandas": "2.3.3",
+  "matplotlib": "3.10.6",
+  "settings": {
+    "metric": "100 * mean(abs(prediction-truth)/capacity), equal-weight sites",
+    "public_site_days": 12,
+    "failure": "C02",
+    "success": "B04",
+    "comparison": "full against original",
+    "claims": "public validation only, post-hoc selection"
+  },
+  "inputs": [
+    {
+      "path": "coursework\\task3\\results\\ablation_predictions.csv",
+      "sha256": "482cfc16eafc72d48a19aff72a668e2e9c305177824d358ada1efcd8ac423ae7"
+    },
+    {
+      "path": "coursework\\task3\\train.csv",
+      "sha256": "31688eb558c9122e65b9626cdd1c464d13d767d589b6823dc4428dcb6df8b30a"
+    },
+    {
+      "path": "coursework\\task3\\results\\baseline.csv",
+      "sha256": "5eee20c618e73d54321ba733efe526a5ebd3d47d551c3279c72f75cf1ef3c08a"
+    }
+  ]
+}
