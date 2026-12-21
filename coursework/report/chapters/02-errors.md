@@ -12,7 +12,7 @@
 
 记误差为预测减实测。MAE 是绝对误差均值，RMSE 是平方误差均值开方，Bias 是有符号误差均值。Bias 为负表示总体低估。窗口依照原实验从 17 时 45 分开始，不能将整个窗口称作自然日。
 
-![全部测试窗的 AutoRidge MAE](../figures/task2/error-ranking.png)
+![全部测试窗的 AutoRidge MAE](../../figures/task2/error-ranking.png)
 
 ## 两个高误差窗口
 
@@ -25,7 +25,7 @@ AutoLasso 与 SeasonalNaive 的结果重合，完整四模型记录保存在 `er
 
 ### 窗口 28 的主要问题是日间功率幅度低估
 
-![窗口28的功率与气象对比](../figures/task2/error-window-28.png)
+![窗口28的功率与气象对比](../../figures/task2/error-window-28.png)
 
 窗口内实测平均功率为 1.421008，前一日同期为 0.897546。实测辐照度均值从前一日的 183.54 W/m² 增至 317.32 W/m²。SeasonalNaive 沿用较低的前日曲线，AutoRidge 的幅度还更低，MAE 达到 0.725949，Bias 为 −0.725911，绝对值几乎等于 MAE，表明误差主要表现为低估。
 
@@ -35,7 +35,7 @@ AutoLasso 与 SeasonalNaive 的结果重合，完整四模型记录保存在 `er
 
 ### 窗口 24 的主要问题是沿用前日较高功率
 
-![窗口24的功率与气象对比](../figures/task2/error-window-24.png)
+![窗口24的功率与气象对比](../../figures/task2/error-window-24.png)
 
 实测平均功率由前一日同期的 1.434595 降至 0.681079，实测辐照度均值由 329.61 W/m² 降至 132.69 W/m²。SeasonalNaive 因复制前日较高功率而整体高估。AutoRidge 相对其降低了 MAE，但 Bias 仍为 +0.697311，说明持续性假设对这次变化的适应有限。
 

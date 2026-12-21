@@ -69,4 +69,4 @@ $$
 
 主要比较完整组与无历史消融组的 $S$，同时要求完整组优于仅预报对照，才将收益归因于历史信息。单独报告相对原版岭回归的差值、各站结果和各日期表现。若改进仅集中在个别场站或日期，应限定结论。公开验证只有四个预测日，不能据此推断全年或正式盲测表现。
 
-从仓库根目录运行 `python coursework/task3/experiments/explore.py`，生成[训练期诊断表](../task3/results/training_diagnostics.csv)。统计过程不使用随机抽样。
+从仓库根目录运行 `python coursework/task3/experiments/explore.py`，生成[训练期诊断表](../../task3/results/training_diagnostics.csv)。统计过程不使用随机抽样。

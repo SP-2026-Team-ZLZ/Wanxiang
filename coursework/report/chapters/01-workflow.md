@@ -7,11 +7,11 @@
 |1|AutoRidge|0.499290|0.961381|0.350358|0.697265|
 |2|SeasonalNaive|0.508167|1.031854|0.372719|0.775818|
 
-误差沿用 [station00 的 power 标度](../../packages/energy-expert/dataset/PVOD/README.md)，数据未标注物理单位或时区。计算 MAE 时对所有点的绝对误差求均值，RMSE 为全部点均方误差开方。
+误差沿用 [station00 的 power 标度](../../../packages/energy-expert/dataset/PVOD/README.md)，数据未标注物理单位或时区。计算 MAE 时对所有点的绝对误差求均值，RMSE 为全部点均方误差开方。
 
 ## 数据和信息边界
 
-[官方读入函数](../../packages/energy-expert/examples/pvod_split_pipeline.py) 将 date_time 和 power 改名为 ds 和 y，按时间排序去重，保留最后一个缺口后的连续 15 分钟网格，不插值。对 15,802 点依次取前 60% 和随后 20%（分别向下取整），其余留作测试。
+[官方读入函数](../../../packages/energy-expert/examples/pvod_split_pipeline.py) 将 date_time 和 power 改名为 ds 和 y，按时间排序去重，保留最后一个缺口后的连续 15 分钟网格，不插值。对 15,802 点依次取前 60% 和随后 20%（分别向下取整），其余留作测试。
 
 |区间|首点|末点|点数|完整计分窗口|
 |---|---|---|---:|---|
@@ -26,8 +26,8 @@
 ## 从训练到测试
 
 1. SeasonalNaive 固定周期 96，逐点复制上一周期。AutoRidge 用 MLForecast 原生搜索，训练期至少预留 672 点，按 96 点步长从训练末端向前安排 91 个完整内窗，首窗有 745 点历史。每个候选在内窗重新拟合。672 是预测上下文长度，阶段初始拟合使用全部可见历史。
-2. MLForecast 1.0.2 默认 TPE 采样种子为 0。三次试验的内部 MAE 依次为 0.223875、无穷大、0.213670。第二次没有可用特征，库直接返回无穷大。最终选择滞后 96、差分及局部标准化、无截距、岭惩罚系数 4.562047。详见 [选择记录](../task1/results/selection.json)。
-3. [官方评测流程](../../packages/energy-expert/eneygyexpert/pipeline.py) 在验证开始前用训练期拟合，按验证 MAE 升序排名。保留前两名便于比较。测试开始前用训练和验证期重新拟合已定配置，每个阶段内冻结权重，只更新预测上下文。未用测试误差调参或重新排名。
+2. MLForecast 1.0.2 默认 TPE 采样种子为 0。三次试验的内部 MAE 依次为 0.223875、无穷大、0.213670。第二次没有可用特征，库直接返回无穷大。最终选择滞后 96、差分及局部标准化、无截距、岭惩罚系数 4.562047。详见 [选择记录](../../task1/results/selection.json)。
+3. [官方评测流程](../../../packages/energy-expert/eneygyexpert/pipeline.py) 在验证开始前用训练期拟合，按验证 MAE 升序排名。保留前两名便于比较。测试开始前用训练和验证期重新拟合已定配置，每个阶段内冻结权重，只更新预测上下文。未用测试误差调参或重新排名。
 
 ## 复现与核验
 
@@ -46,4 +46,4 @@ $env:OPENBLAS_NUM_THREADS = $env:OMP_NUM_THREADS = $env:MKL_NUM_THREADS = '1'
 & $py ../../coursework/task1/check_workflow.py
 ```
 
-合成数据自测选中 weekly。核验脚本按原始功率重建时间轴，核对两阶段各模型的 3,072 个时间戳、起报点、步号、真值、季节基线及 MAE、RMSE。表中指标来自[验证结果](../task1/results/validation_scores.csv)和[测试对比](../task1/results/test_comparison_scores.csv)。[逐点结果](../task1/results/test_comparison_forecasts.csv) 含官方自动生成的集成预测，表中仅比较指定模型。
+合成数据自测选中 weekly。核验脚本按原始功率重建时间轴，核对两阶段各模型的 3,072 个时间戳、起报点、步号、真值、季节基线及 MAE、RMSE。表中指标来自[验证结果](../../task1/results/validation_scores.csv)和[测试对比](../../task1/results/test_comparison_scores.csv)。[逐点结果](../../task1/results/test_comparison_forecasts.csv) 含官方自动生成的集成预测，表中仅比较指定模型。

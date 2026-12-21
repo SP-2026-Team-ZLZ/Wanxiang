@@ -55,12 +55,12 @@ $$
 
 ## 4. 复现与逐点核验
 
-按[第三题说明](../task3/README.md)放置学生包数据，从仓库根目录运行以下命令。
+按[第三题说明](../../task3/README.md)放置学生包数据，从仓库根目录运行以下命令。
 
 ~~~bash
 python coursework/task3/experiments/ablation.py
 ~~~
 
-脚本直接调用教师评测程序的 replay 函数计算 SeasonalNaive 和第一版完整组，另调用 seven_day.py 计算第二版，核对时间、样本编号及[原版基线](../task3/results/baseline.csv)，打印分站、场站日和逐日汇总。实验无需随机抽样。
+脚本直接调用教师评测程序的 replay 函数计算 SeasonalNaive 和第一版完整组，另调用 seven_day.py 计算第二版，核对时间、样本编号及[原版基线](../../task3/results/baseline.csv)，打印分站、场站日和逐日汇总。实验无需随机抽样。
 
 本地输出 coursework/task3/results/ablation_predictions.csv，每个场站和目标时刻对应一行。按 site、time 可与原始气象记录关联，按 case_id 可提取完整的一天。power_mw 为实测值，naive、original、no_history、forecast_only、full 依次为上表五组的预测功率，refined 为七日加权改进版，单位均为 MW。该文件仅在本地生成，不随代码提交。
