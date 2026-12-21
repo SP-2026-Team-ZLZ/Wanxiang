@@ -71,7 +71,7 @@ function metric(slide,value,label,x,y,w=300,color=C.green){text(slide,'Metric',v
  text(s,'Cover context','随机过程期末作业',72,76,1000,44,20,'#B8D9DB');
  text(s,'Title',N[0].title,72,222,1120,90,48,C.white,true);
  text(s,'Subtitle','工作流复现、历史修正与误差分析',76,340,1100,62,25,'#D6E4EB');
- text(s,'Authors','李家良　张景实　张栩涛',76,518,1000,42,18,C.white);
+ text(s,'Authors','李家良　张景奕　张栩涛',76,518,1000,42,18,C.white);
  const dt=text(s,'Cover date','2026 年 12 月',76,574,1000,36,15,'#B8D9DB');dt.text.italic=true;
  s.speakerNotes.text=makeSpeakerNotesParagraphs({cues:[`建议 15 秒。${N[0].speech}`],sources:N[0].sources});
 }
