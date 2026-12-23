@@ -18,3 +18,13 @@ python coursework/task2/error_analysis.py
 每个模型使用相同的 32 个完整测试窗。训练期相对辐照波动的中位数作为阈值，测试期低波动 12 窗、高波动 20 窗。实测标签只用于事后分析。按 AutoRidge 窗口 MAE 降序选出窗口 28 和 24。
 
 [场景划分](../report/chapters/02-scenarios.md) · [四模型指标](results/scene_scores.csv) · [典型窗口](results/error_cases.csv) · [误差分析](../report/chapters/02-errors.md)
+
+## 补充实验 · 固定特征后，L2 惩罚贡献了多少？
+
+[机制分析与对照结果](../report/chapters/02-mechanisms.md)解释了两日平滑、Lasso 与基线重合以及普通回归的零功率偏移。使用第一题的 Python 3.11 环境（含 scikit-learn），从仓库根目录执行以下命令，无需重新搜索模型。
+
+```bash
+python coursework/task2/mechanisms.py
+```
+
+脚本核对仓库中的四模型预测，生成 [16 组指标](results/mechanisms/metrics.csv)、[系数](results/mechanisms/coefficients.csv)、[逐窗敏感性分析](results/mechanisms/windows.csv)和[案例图](../figures/task2/task2-mechanisms.png)。补充实验不参与选模。

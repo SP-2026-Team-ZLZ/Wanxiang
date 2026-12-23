@@ -18,6 +18,8 @@ SeasonalNaive 沿用上一天曲线，AutoRidge 和 AutoLasso 分别采用 L2 �
 
 四模型验证 MAE 依次为 AutoRidge 0.499290、AutoLasso 和 SeasonalNaive 并列 0.508167、AutoLinearRegression 0.526444。仍按验证 MAE 选 AutoRidge。测试时保留四个候选用于比较，未纳入官方额外输出的集成模型。未对负预测截零，例如线性回归最小预测为 −0.215。分组结果限于本次单站短期样本，实测波动标签在起报时未知，不能据此在线切换模型。
 
+进一步固定 AutoRidge 的特征并移除 L2 惩罚，测试 MAE 仅从 0.350358 变为 0.350362。详见[补充实验：两日平滑、正则化与零功率偏移](02-mechanisms.md)。
+
 ## 复现与交接
 
 先按[第一题](01-workflow.md)准备环境和双模型结果。继续在 packages/energy-expert 下运行以下 PowerShell 命令，沿用相同版本、线程设置与采样种子。
